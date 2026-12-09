@@ -128,3 +128,54 @@ Open your browser and enter:http://localhost:5000/v2/abh-app/tags/list
 Open CMD or VS Code terminal.
 
 Execute:docker pull localhost:5000/varsh-app:3
+
+
+Experiment: Automated Functional Testing using Selenium and Java
+3. Step-by-step execution
+Step 1: Create a Maven project
+1. Open your browser.
+2. Search for Maven Repository : https://mvnrepository.com/?utm_source=chatgpt.com
+3. Open Maven Repository.
+4. Search for selenium-java.
+5. Click the org.seleniumhq.selenium:selenium-java dependency.
+6. Select version 4.34.0, as written in your notebook.
+7. Copy the Maven dependency.
+Step 2: Create a Maven project in Eclipse
+1. Open Eclipse.
+2. Click File → New → Maven Project.
+3. Click Next.
+4. In the filter, enter:
+org.apache.maven.archetypes quichstart 1.1
+5. Select maven-archetype-quickstart.
+6. Click Next.
+7. Enter the following:
+Field	Value
+Group Id	exp99
+Artifact Id	exp99
+Version	Default
+Packaging	jar
+
+Click Finish.
+
+Wait until the project is created successfully.
+
+Expected result
+ Maven project named exp99 is created in Eclipse.
+Step 3: Add Selenium dependency
+1. Open the project.
+2. Find pom.xml.
+3. Open it.
+4. Inside the dependencies section, paste the Selenium dependency copied from Maven Repository.
+5. Save the file using Ctrl + S.
+Maven automatically downloads the required Selenium libraries.
+
+Build Success means the project dependencies have been downloaded and the project is ready.
+Step 4: Create the Java class
+1. Expand src/main/java.
+2. Right-click the package exp99.exp99.
+3. Select New → Class.
+4. Enter class name:
+Selenium
+5. Tick the public static void main(String[] args) option.
+6. Click Finish.
+Now write the Selenium program.
