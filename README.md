@@ -81,3 +81,50 @@ Order	Command	Purpose
 12	terraform destroy	Delete infrastructure
 13	docker ps -a	Verify deletion
 
+Experiment 8: Automated Docker Image Lifecycle within Jenkins Pipeline
+2. Step-by-step execution
+Step 1: Login to required platforms
+1. Open Docker Desktop and log in.
+2. Login to your GitHub account.
+3. Open Jenkins.
+4. Make sure your GitHub repository containing the Docker project is available.
+Step 2: Create a local Docker Registry
+1. Create a folder on your Desktop and open it in VS Code.
+2. Open the VS Code terminal.
+3. Execute: docker run -d -p 5000:5000 --restart=always --name local-registry registry:2
+4. Open your browser and enter:http://localhost:5000/v2/_catalog
+Step 3: Create a Jenkins Pipeline
+1. Open Jenkins in your browser.
+2. Click New Item.
+3. Enter the item name: devops.
+4. Select Pipeline.
+5. Click OK.
+Step 4: Configure Pipeline
+In the Jenkins configuration page:
+A. Build Triggers
+- Select GitSCM polling / Poll SCM as specified in your notes.
+B. Pipeline
+Select:Pipeline script from SCM
+Configure the following:
+Field	Value
+SCM	Git
+Repository URL	https://github.com/Varsha-J-246/Jenkins-Docker-CI
+Branch	*/main
+Script Path	Jenkinsfile
+Click:Apply -> Save
+Step 5: Check Python path (as mentioned in your notes)
+Before building, open CMD and execute:
+1. Check Python version : python --version
+   2.Find Python installation path : where.exe python
+   C:\Users\admin\AppData\Local\Programs\Python\Python313\python.exe
+Step 6: Build the Jenkins Pipeline
+1. Open your devops Jenkins job.
+2. Click Build Now.
+3. Open Build History.
+4. Click the latest build number.
+5. Select Console Output to observe the execution.
+Step 7: Verify Docker images in the local registry
+Open your browser and enter:http://localhost:5000/v2/abh-app/tags/list
+Open CMD or VS Code terminal.
+
+Execute:docker pull localhost:5000/varsh-app:3
